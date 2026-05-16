@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Advanced Master Class Portal</title>
+    <style>
+        :root {
+            --primary-color: #0f2d59;
+            --secondary-color: #2b6cb0;
+            --accent-color: #dd6b20;
+            --bg-light: #f7fafc;
+            --text-dark: #2d3748;
+            --border-color: #cbd5e0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        #sidebar {
+            width: 280px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        #sidebar .header {
+            padding: 20px;
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        #sidebar ul { list-style: none; padding: 20px 0; overflow-y: auto; flex-grow: 1; }
+
+        #sidebar li {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 11pt;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #sidebar li:hover, #sidebar li.active {
+            background-color: var(--secondary-color);
+            padding-left: 30px;
+        }
+
+        #sidebar .phase-tag {
+            font-size: 8pt;
+            background-color: rgba(255,255,255,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        #content-window {
+            flex-grow: 1;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 40px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11.5pt;
+            line-height: 1.7;
+        }
+
+        .chapter-page { display: none; max-width: 850px; margin: 0 auto; }
+        .chapter-page.active { display: block; }
+
+        h1 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 24pt;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            border-bottom: 3px double var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 12pt;
+            color: #718096;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 14pt;
+            color: var(--primary-color);
+            background-color: #f0f4f8;
+            border-left: 6px solid var(--secondary-color);
+            padding: 8px 12px;
+            margin: 30px 0 15px 0;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 12.5pt;
+            color: var(--secondary-color);
+            margin: 20px 0 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        p { margin-bottom: 14px; text-align: justify; }
+        ul, ol { margin-bottom: 14px; padding-left: 20px; }
+        li { margin-bottom: 6px; }
+
+        .formula-block {
+            text-align: center;
+            margin: 20px auto;
+            font-size: 12pt;
+            font-weight: bold;
+            color: var(--primary-color);
+            background-color: var(--bg-light);
+            padding: 14px;
+            border: 1px dashed var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        .board-instruction {
+            background-color: #fffaf0;
+            border: 1px solid #feebc8;
+            border-left: 5px solid var(--accent-color);
+            padding: 15px;
+            margin: 22px 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 10.5pt;
+        }
+
+        .board-instruction h4 { color: #c05621; margin-bottom: 6px; text-transform: uppercase; }
+
+        .exercise-box {
+            background-color: #f7fafc;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 18px;
+            margin: 25px 0;
+        }
+
+        .exercise-box h4 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .solution { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-color); }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 10.5pt; }
+        th, td { border: 1px solid var(--border-color); padding: 10px; text-align: left; }
+        th { background-color: #edf2f7; color: var(--primary-color); font-weight: bold; }
+        tr:nth-child(even) { background-color: var(--bg-light); }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="header">JEE Master Portal</div>
+        <ul>
+            <li class="active" onclick="switchChapter('carbohydrates')">
+                <span>Carbohydrates</span>
+                <span class="phase-tag">Phase 1</span>
+            </li>
+            <li onclick="switchChapter('aminoacids')">
+                <span>Amino Acids & Proteins</span>
+                <span class="phase-tag">Phase 1</span>
+            </li>
+            <li onclick="switchChapter('polymers')">
+                <span>Polymers</span>
+                <span class="phase-tag">Phase 2</span>
+            </li>
+        </ul>
+    </div>
+
+    <div id="content-window">
+        
+        <div id="carbohydrates" class="chapter-page active">
+            <h1>Carbohydrates</h1>
+            <div class="subtitle">NCERT-Aligned Reverse-Engineering Module (Narayana Page 69 Deconstructed)</div>
+            
+            <h2>1. Structural Failures of Open Chains</h2>
+            <p>Despite containing a nominal carbonyl center, open-chain D-Glucose completely fails to give a positive Schiff's test or create a standard hydrogen sulfite addition crystalline product when exposed to sodium bisulfite (NaHSO<sub>3</sub>). Furthermore, the pentaacetate derivative of glucose refuses to react with hydroxylamine (NH<sub>2</sub>OH), confirming that the terminal aldehyde (-CHO) is locked inside an internal heterocyclic system.</p>
+
+            <h2>2. Intramolecular Ring Mechanics</h2>
+            <p>In solution, rotation across the backbone &sigma;-bonds curves the chain into a spatial loop. The unshared electron lone pairs on the <strong>C<sub>5</sub> hydroxyl oxygen</strong> launch a facially-controlled nucleophilic addition attack down onto the electrophilic, perfectly flat planar sp<sup>2</sup> carbonyl carbon at C<sub>1</sub>.</p>
+
+            <div class="board-instruction">
+                <h4>📋 Classroom Blackboard Projection Guide:</h4>
+                Illustrate the flat, 120-degree carbonyl carbon plane at C1 being approached by the C5 oxygen from opposite faces to show the split pathway.
+            </div>
+
+            <h3>The Face-Controlled Attack Vector:</h3>
+            <ul>
+                <li><strong>Frontal Face Attack (Re-Face Approach):</strong> Drives the newly developing hemiacetal anomeric hydroxyl group to the Right hand side in a Fischer grid, producing <strong>&alpha;-D-(+)-Glucopyranose</strong>.</li>
+                <li><strong>Rear Face Attack (Si-Face Approach):</strong> Drives the newly developing hemiacetal anomeric hydroxyl group to the Left hand side in a Fischer grid, producing <strong>&beta;-D-(+)-Glucopyranose</strong>.</li>
+            </ul>
+            <p>The C<sub>1</sub> locus becomes a brand-new tetrahedral chiral center called the <strong>Anomeric Carbon</strong>. These two unique diastereomeric configurations are classified as <strong>Anomers</strong>.</p>
+
+            <h2>3. The Fischer-to-Haworth Ring Translation Code</h2>
+            <p>To ensure your students can sketch horizontal pyranose ring layouts during high-pressure exam cycles without scrambled positions, enforce this direct code:</p>
+            
+            <div class="formula-block">
+                THE CORE CODE: Whatever sits on the RIGHT hand side in a vertical Fischer projection must point strictly DOWN in a horizontal Haworth ring.
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Carbon Locus</th>
+                        <th>Fischer Side (Open-Chain)</th>
+                        <th>Haworth Trajectory (&alpha;-Sugar)</th>
+                        <th>Haworth Trajectory (&beta;-Sugar)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>C<sub>1</sub> (Anomeric)</strong></td>
+                        <td>Planar Carbonyl Surface</td>
+                        <td><strong>DOWN</strong> (&alpha;-signature)</td>
+                        <td><strong>UP</strong> (&beta;-signature)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C<sub>2</sub></strong></td>
+                        <td>Hydroxyl on the Right</td>
+                        <td><strong>DOWN</strong></td>
+                        <td><strong>DOWN</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>C<sub>3</sub> (The Inversion)</strong></td>
+                        <td>Hydroxyl on the Left</td>
+                        <td><strong>UP</strong></td>
+                        <td><strong>UP</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>C<sub>4</sub></strong></td>
+                        <td>Hydroxyl on the Right</td>
+                        <td><strong>DOWN</strong></td>
+                        <td><strong>DOWN</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>C<sub>5</sub></strong></td>
+                        <td>Ring Closing Oxygen Site</td>
+                        <td>Holds the C6 group</td>
+                        <td>Holds the C6 group</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C<sub>6</sub></strong></td>
+                        <td>Terminal Primary Alcohol</td>
+                        <td><strong>UP</strong> (Standard D-Sugar)</td>
+                        <td><strong>UP</strong> (Standard D-Sugar)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>4. Puckered 3D Chairs & Thermodynamic Equilibrium</h2>
+            <p>Pyranose rings are non-planar, puckering into true 3D <strong>Chair Conformations</strong> to eliminate angle and bond eclipsing strain.</p>
+            <p>In &alpha;-D-Glucose, the anomeric -OH occupies a tight <strong>axial position</strong>, causing severe 1,3-diaxial steric repulsions with the ring hydrogens. However, look at the complete spatial distribution profile of <strong>&beta;-D-Glucopyranose</strong>:</p>
+            <div class="formula-block">
+                At C<sub>1</sub>, C<sub>2</sub>, C<sub>3</sub>, C<sub>4</sub> &rarr; Every single -OH group is Equatorial.<br>
+                At C<sub>5</sub> &rarr; The bulky terminal -CH<sub>2</sub>OH block is Equatorial.
+            </div>
+            <p>Because every single large substituent group occupies a roomy, stable equatorial plane, steric strain drops to zero, granting the &beta;-anomer ultimate stability and dominance in solution.</p>
+            <div class="formula-block">
+                Steady-State Aqueous Mix: &beta;-D-glucose (~64%) &gt; &alpha;-D-glucose (~36%) &gt; Open-Chain (&lt;0.02%)
+            </div>
+        </div>
+
+        <div id="aminoacids" class="chapter-page">
+            <h1>Amino Acids & Proteins</h1>
+            <div class="subtitle">Advanced Multi-Ion Equilibrium & Peptide Linkage Conformations (Allen Module Reverse-Engineered)</div>
+            
+            <h2>1. The Zwitterion Architecture</h2>
+            <p>In both crystalline structures and aqueous matrices, an &alpha;-amino acid contains an internal acid-base neutralization pathway. The main-chain carboxylic acid group (-COOH) drops a proton, which is immediately captured by the unshared lone pair on the amine (-NH<sub>2</sub>) center, converting the molecule into a dipolar ion containing separate charges but holding an overall net charge of zero.</p>
+            <div class="formula-block">
+                H<sub>2</sub>N-CH(R)-COOH &lArr;&rArr; H<sub>3</sub>N<sup>+</sup>-CH(R)-COO<sup>-</sup> (Active Lattice Salt Zwitterion)
+            </div>
+
+            <h2>2. Isoelectric Point (pI) Triprotic Derivations</h2>
+            <p>The absolute concentration of the distinct ionic forms shifts dynamically along a solution's pH gradient. The sequential dissociation constants are defined through the step-by-step equations:</p>
+            <div class="formula-block">
+                K<sub>a1</sub> = [Zwitterion][H<sup>+</sup>] / [Cation] &nbsp;&bull;&nbsp; K<sub>a2</sub> = [Anion][H<sup>+</sup>] / [Zwitterion]
+            </div>
+            <p>Multiplying these constants cancels out the [Zwitterion] concentrations, revealing:</p>
+            <div class="formula-block">
+                K<sub>a1</sub> &middot; K<sub>a2</sub> = ([Anion][H<sup>+</sup>]<sup>2</sup>) / [Cation]
+            </div>
+            <p>At the <strong>Isoelectric Point (pI)</strong>, the concentration of cations equals the concentration of anions ([Cation] = [Anion]). Canceling these terms allows for an exact first-principles proof:</p>
+            <div class="formula-block">
+                K<sub>a1</sub> &middot; K<sub>a2</sub> = [H<sup>+</sup>]<sup>2</sup> &rArr; [H<sup>+</sup>] = &radic;(K<sub>a1</sub> &middot; K<sub>a2</sub>) &rArr; pI = (pK<sub>a1</sub> + pK<sub>a2</sub>) / 2
+            </div>
+
+            <div class="board-instruction">
+                <h4>🚨 Rank-Booster Triprotic Shortcuts for the Exam:</h4>
+                <ul>
+                    <li><strong>Acidic Side Chains (Aspartic, Glutamic):</strong> Holds an extra -COOH. Average the two lowest values &rarr; pI = (pK<sub>a1</sub> + pK<sub>a(side chain)</sub>) / 2.</li>
+                    <li><strong>Basic Side Chains (Lysine, Arginine):</strong> Holds an extra nitrogen. Average the two highest values &rarr; pI = (pK<sub>a2</sub> + pK<sub>a(side chain)</sub>) / 2.</li>
+                </ul>
+            </div>
+
+            <h2>3. Thermal Pyrolysis Matrices (The Ring-Size Traps)</h2>
+            <p>When amino acids are heated to high temperatures (~200&deg;C), their products are completely dictated by the distance separating the two functional groups:</p>
+            <ul>
+                <li><strong>&alpha;-Amino Acids &rarr; Intermolecular Dehydration:</strong> Yields a stable, symmetric cyclic bis-amide called a <strong>2,5-diketopiperazine</strong>.</li>
+                <li><strong>&beta;-Amino Acids &rarr; Intramolecular Deamination:</strong> Undergoes a clean syn-elimination, expelling ammonia gas (NH<sub>3</sub>) to generate an &alpha;,&beta;-unsaturated carboxylic acid (e.g., Acrylic Acid).</li>
+                <li><strong>&gamma; and &delta;-Amino Acids &rarr; Intramolecular Cyclization:</strong> Closes smoothly into a stable, cyclic monomeric amide called a <strong>Lactam</strong> (&gamma;-butyrolactam or &delta;-valerolactam).</li>
+                <li><strong>&epsilon;-Amino Acids &rarr; Linear Intermolecular Polymerization:</strong> Undergoes regular open intermolecular condensation polymerization end-to-end to synthesize <strong>Nylon-6</strong>.</li>
+            </ul>
+
+            <h2>4. High-Yield Diagnostic Colorimetric Assays</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Diagnostic Assay</th>
+                        <th>Target Active Group</th>
+                        <th>Observable Visual Complex</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Biuret Assay</strong></td>
+                        <td>Two or more consecutive peptide linkages</td>
+                        <td>Violet colored coordination complex</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ninhydrin Assay</strong></td>
+                        <td>Free primary &alpha;-amino acid centers</td>
+                        <td>Deep Blue / Intense Purple solution (Proline yields yellow)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Xanthoproteic Assay</strong></td>
+                        <td>Activated Aromatic Nuclei (Tyrosine, Tryptophan)</td>
+                        <td>Intense Yellow Nitro-precipitate, turning deep Orange with NaOH</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sakaguchi Assay</strong></td>
+                        <td>Guanidino array matching Arginine</td>
+                        <td>Brilliant Red coordination compound</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="polymers" class="chapter-page">
+            <h1>Polymers</h1>
+            <div class="subtitle">Phase 2 Deployment: Coordination Mechanics & Condensation Pathways</div>
+            <h2>Module Staged</h2>
+            <p>This master notes node is configured for Phase 2 deployment. The mechanical breakdown of Ziegler-Natta catalysts and structural intermolecular condensations will occupy this tab.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function switchChapter(chapterId) {
+            const pages = document.querySelectorAll('.chapter-page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const navItems = document.querySelectorAll('#sidebar li');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            document.getElementById(chapterId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
